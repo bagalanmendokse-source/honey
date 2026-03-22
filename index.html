@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: black;
+}
+
+/* BACKGROUND */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('foto1.jpg') center/cover no-repeat;
+    filter: blur(8px) brightness(0.6);
+    z-index: -1;
+}
+
+/* START */
+.start {
+    text-align: center;
+    margin-top: 120px;
+    color: white;
+    cursor: pointer;
+}
+
+.cat {
+    width: 150px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.click {
+    font-size: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* AMPLOP */
+.envelope {
+    display: none;
+    position: relative;
+    width: 250px;
+    height: 160px;
+    background: #ff8fab;
+    margin: 120px auto;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.envelope:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 80px solid #ffb3c6;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+    transform-origin: top;
+    transition: 0.6s;
+}
+
+/* SURAT */
+.letter {
+    display: none;
+    max-width: 600px;
+    margin: auto;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1;}
+}
+
+#text {
+    white-space: pre-line;
+}
+
+/* FOTO */
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px;
+    width: 140px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transform: rotate(-5deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* HATI */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* SPARKLE */
+.sparkle {
+    position: fixed;
+    color: white;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    50% { opacity: 0; transform: scale(0.5); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="start" onclick="start()">
+    <img class="cat" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+    <div class="click">CLICK 💌</div>
+</div>
+
+<div class="envelope" id="env" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+    <div id="text"></div>
+
+    <div class="gallery">
+        <div class="polaroid"><img src="foto1.jpg"></div>
+        <div class="polaroid"><img src="foto2.jpg"></div>
+    </div>
+</div>
+
+<script>
+const message = `haiii halooo selamat ulang tahunn sayangkuu cintakuu duniakuu bocill kematiann princess kecillkuu 💖
+
+cieee 17 th nii yee ?!?! wish u all the best yaaaw, semogaaa cita cita yang kamu inginkan bisaa ter wujudd yaaa, panjang umurr sehat selaluuuuu dan berbakti kepada orang tuaa, aamiin 💕
+
+semangattt teruss ya, jangan pernah putus asaa untuk mengejar impian kamu, aku selaluu dukung dan support kamuu, semoga di umur inii datangg keberkahan penuh buatt kamuu, jangann lupaa bersyukur yaaa 💫
+
+terimakasiiii udaa mauu sabarrr samaa akuu, makasiiii jugaa udaa sayangg ke akuu hwhehee, semogaaa tahun inii akan lebih baik darimu sebelumnya kamuu lakukann 💗
+
+intinya doa akuu bisa menjadi orang yang sukses orang yang bisaa membanggakan orang tua.. pokonyaa aku slalu do'ain yang terbaik buat kamu sayangg happy birthday yaa, im so proud of u 💕
+
+hadiahnya nyusul aja yaaww 😆 sekali lagi happy birthday, semangat trus buat ngejalanin hari"nya, i always support u. smogaa juga aku bisa nemenin kamu trs di the next birthday. okeyy cantii? 💖
+
+love u moree princess kecill 💞`;
+
+let typingStarted = false;
+
+function start() {
+    document.querySelector('.start').style.display = 'none';
+    document.getElementById('env').style.display = 'block';
+
+    const music = document.getElementById('music');
+    music.volume = 0.7;
+    music.play().catch(() => {});
+
+    createHearts();
+    createSparkle();
+}
+
+function openLetter() {
+    const env = document.getElementById('env');
+    env.classList.add("open");
+
+    setTimeout(() => {
+        env.style.display = 'none';
+        document.getElementById('letter').style.display = 'block';
+
+        if (!typingStarted) {
+            typeText();
+            typingStarted = true;
+        }
+    }, 600);
+}
+
+function typeText() {
+    const el = document.getElementById("text");
+    let i = 0;
+
+    function typing() {
+        if (i < message.length) {
+            el.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+            i++;
+            setTimeout(typing, 35);
+        }
+    }
+
+    typing();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random()*3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 400);
+}
+
+function createSparkle() {
+    setInterval(() => {
+        const s = document.createElement("div");
+        s.innerHTML = "✨";
+        s.className = "sparkle";
+
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(s);
+
+        setTimeout(() => s.remove(), 2000);
+    }, 600);
+}
+</script>
+
+</body>
+</html>
